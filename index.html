@@ -670,47 +670,8 @@
       <div class="section-line"></div>
     </div>
   </div>
-  <div class="projects-grid">
-    <div class="project-card reveal" onclick="openProject('healthcare')">
-      <h3 class="project-title">Honkai: Star Rail Case Study</h3>
-      <p class="project-desc">A mixed-methods study exploring how Honkai: Star Rail players emotionally and cognitively experience the warp system and what drives feelings of fairness or frustration.</p>
-      <div class="project-tags">
-        <span class="tag tag-rose">Player Psychology</span>
-        <span class="tag tag-lavender">Mixed Methods</span>
-        <span class="tag tag-sky">Gacha Systems</span>
-      </div>
-      <span class="project-link">View details <span class="arrow">→</span></span>
-    </div>
-    <div class="project-card reveal" style="transition-delay:.1s" onclick="openProject('wisp')">
-      <h3 class="project-title">Genshin Impact Case Study</h3>
-      <p class="project-desc">A qualitative study investigating how limited-time banner pressure shapes player decision-making, emotional wellbeing, and long-term retention in Genshin Impact.</p>
-      <div class="project-tags">
-        <span class="tag tag-rose">Player Retention</span>
-        <span class="tag tag-lavender">Qualitative Research</span>
-        <span class="tag tag-sage">Gacha Systems</span>
-      </div>
-      <span class="project-link">View details <span class="arrow">→</span></span>
-    </div>
-    <div class="project-card reveal" style="transition-delay:.2s" onclick="openProject('research')">
-      <h3 class="project-title">Optimizing Hausdorff Distance for Vector Databases</h3>
-      <p class="project-desc">An approximation algorithm for high-dimensional vector similarity search, achieving near-exact results at a fraction of the computational cost of traditional methods.</p>
-      <div class="project-tags">
-        <span class="tag tag-lavender">Python</span>
-        <span class="tag tag-sky">Vector Databases</span>
-        <span class="tag tag-rose">Jupyter Notebooks</span>
-      </div>
-      <span class="project-link">View details <span class="arrow">→</span></span>
-    </div>
-    <div class="project-card reveal" style="transition-delay:.3s" onclick="openProject('fullstack')">
-      <h3 class="project-title">Stardew Valley Crop Analysis</h3>
-      <p class="project-desc">A data-driven analysis using machine learning to investigate whether multi-harvest crops yield higher profit per day than single-harvest crops, uncovering how Stardew Valleys economy is engineered to feel rewarding even when the math says otherwise.</p>
-      <div class="project-tags">
-        <span class="tag tag-sage">Python</span>
-        <span class="tag tag-lavender">Data Science</span>
-        <span class="tag tag-sky">Game Economy</span>
-      </div>
-      <span class="project-link">View details <span class="arrow">→</span></span>
-    </div>
+  <div class="projects-grid" id="projects-grid">
+    <!-- cards are built from projects.js -->
   </div>
 </section>
 
@@ -865,7 +826,11 @@
   <p>✦ crafted with pain and tears · © 2026 Sanya ✦</p>
 </footer>
 
+<script src="projects.js"></script>
 <script>
+  // ── Build project cards (from projects.js) ──
+  if (typeof renderProjectCards === 'function') renderProjectCards();
+
   // ── Cursor ──
 
   // ── Typewriter ──
@@ -982,72 +947,7 @@
   });
 
   // ── Project overlay ──
-  const projects = {
-    healthcare: {
-      image: 'assets/projects/hsr.jpg',
-      gradient: 'linear-gradient(135deg, #fde8e8, #f2d9d9, #d4e8f2)',
-      category: 'User Research',
-      title: 'Warp or Skip: Player Perception of HSR Gacha System',
-      subtitle: 'A mixed-methods study exploring how Honkai: Star Rail players emotionally and cognitively experience the warp system and what drives feelings of fairness or frustration.',
-      meta: [
-        { label: 'Role', value: 'User Researcher' },
-        { label: 'Type', value: 'Personal Research Project' },
-        { label: 'Stack', value: 'Survey · Interviews · Desk Research · Microsoft 365' },
-        { label: 'Tags', tags: ['PLayer Psychology', 'Gacha Systems', 'Mixed Methods', 'Game UX'] },
-      ],
-      challenge: 'Gacha mechanics sit at the intersection of game design and player psychology — they drive both deep engagement and sudden churn. Yet the emotional experience of pulling is rarely studied systematically. This project set out to understand how HSR players feel before, during, and after warping, and what factors shape whether the system feels fair or exploitative.',
-      
-      results: 'Surfaced four key insights: pity tracking behavior correlates strongly with feelings of control; failed 50/50s are a more significant churn trigger than slow pity accumulation; F2P players develop a "saving ritual" that increases perceived reward value; and character design consistently outweighs meta value as a pull motivator across all spending segments. Findings translate directly into actionable banner design and communication recommendations.',
-    },
-    wisp: {
-      image: 'assets/projects/genshin.jpg',
-      gradient: 'linear-gradient(135deg, #e8e4f5, #d6cfe8, #fde8f0)',
-      category: 'User Research',
-      title: 'To Pull or Not: How Genshin Impact Players Navigate FOMO and Long-Term Engagement',
-      subtitle: 'A qualitative study investigating how limited-time banner pressure shapes player decision-making, emotional wellbeing, and long-term retention in Genshin Impact.',
-      meta: [
-        { label: 'Role', value: 'User Researcher' },
-        { label: 'Type', value: 'Personal Research Project' },
-        { label: 'Stack', value: 'Interviews · Community Analysis · Comparitive Benchmarking' },
-        { label: 'Tags', tags: ['Qualitative Research', 'Genshin Impact', 'PLayer Retention', 'Gacha Systems'] },
-      ],
-      challenge: 'Genshin Impact\'s limited-time banner structure creates recurring pressure cycles every three weeks. Unlike a traditional purchase decision, players must weigh scarcity, resource accumulation, character attachment, and future uncertainty simultaneously — often under time pressure. Understanding how players navigate this cognitively and emotionally is critical for designing systems that retain players without burning them out.',
-
-      results: 'Identified three distinct player archetypes: the Planner, the Impulse Puller, and the Reluctant Skipper,each with different emotional needs and churn risks. Found that transparent communication about future banners reduces anxiety and increases trust, and that players who feel agency in skipping a banner are more likely to stay engaged long-term than those who pull reluctantly. Recommendations center on reducing scarcity anxiety without removing excitement.',
-    },
-    research: {
-      image: 'assets/projects/hsr_battle.jpg',
-      gradient: 'linear-gradient(135deg, #d4e8f2, #c8dff0, #e8e4f5)',
-      category: 'Academic Project',
-      title: 'Optimizing Hausdorff Distance for Vector Databases',
-      subtitle: 'A novel approximation algorithm for high-dimensional vector similarity search, achieving near-exact results at a fraction of the computational cost of traditional methods.',
-      meta: [
-        { label: 'Role', value: 'Software Engineer' },
-        { label: 'Institution', value: 'University of Washington, Tacoma' },
-        { label: 'Field', value: 'Vector Databases & Computational Geometry' },
-        { label: 'Tags', tags: ['Algorithm Design', 'Vector Databases', 'Python', 'Jupyter Notebook'] },
-      ],
-      challenge: 'Vector similarity search in high-dimensional databases relies on distance metrics that become computationally prohibitive at scale. The exact Hausdorff Distance, while precise, required ~38 seconds per query on 100-vector sets; far too slow for practical database applications. The challenge was to design an approximation approach that preserved result quality while making the algorithm viable for real-world use.',
-
-      results: 'Designed and implemented a novel approximation algorithm inspired by the Hausdorff Distance using Python, NumPy, PostGIS, and Matplotlib. The algorithm reduced computational time from ~38 seconds to 0.03 seconds for 100-vector sets, a ~1,267x speedup while maintaining less than 10% deviation from exact results, preserving practical accuracy for similarity search tasks.',
-    },
-    fullstack: {
-      image: 'assets/projects/stardew.jpg',
-      gradient: 'linear-gradient(135deg, #c5d4c0, #d4e8f2, #fde8e8)',
-      category: 'Data Science',
-      title: 'Stardew Valley Crop Profitability Analysis',
-      subtitle: 'A data-driven analysis using machine learning to investigate whether multi-harvest crops yield higher profit per day than single-harvest crops — uncovering how Stardew Valleys economy is engineered to feel rewarding even when the math says otherwise.',
-      meta: [
-        { label: 'Role', value: 'Data Scientist' },
-        { label: 'Type', value: 'Academic Project' },
-        { label: 'Stack', value: 'Python · Google CoLab · Matplotlib · Scikit-learn · Pandas' },
-        { label: 'Tags', tags: ['Data Science', 'Machine Learning', 'Game Data', 'Python'] },
-      ],
-      challenge: 'Stardew Valleys farming system presents players with a core strategic decision: invest in multi-harvest crops that regrow repeatedly, or single-harvest crops replanted each season. While conventional player wisdom favors multi-harvest crops, this project set out to test that assumption rigorously using the games actual crop data and to understand how in-game economic design shapes perceived value versus real profitability.',
-
-      results: 'Contrary to the hypothesis, single-harvest crops outperformed multi-harvest crops in average profit per day, driven by high-value outliers like Ancient Fruit. Built and compared two predictive models — Linear Regression and Decision Tree Regressor — using an 80/20 train/validation split evaluated with MSE. Findings reveal that Stardew Valleys economy is deliberately designed to make multi-harvest crops feel rewarding through consistency and lower risk, even when raw profitability favors single-harvest strategies.',
-    },
-  };
+  // (the project list now lives in projects.js)
 
   function openProject(id) {
     const p = projects[id];
@@ -1063,7 +963,7 @@
 
     document.getElementById('proj-content').innerHTML = `
       <div class="proj-hero" style="background:${p.gradient}">
-        <img src="${p.image}" alt="${p.title} thumbnail" class="proj-hero-image" loading="lazy">
+        ${p.image ? `<img src="${p.image}" alt="${p.title} thumbnail" class="proj-hero-image" loading="lazy">` : ''}
       </div>
       <span class="proj-category">${p.category}</span>
       <h1 class="proj-title">${p.title}</h1>
